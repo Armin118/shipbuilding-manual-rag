@@ -1,0 +1,499 @@
+{
+  "models": {
+    "embedding": "BAAI/bge-small-en-v1.5",
+    "reader": "deepset/roberta-base-squad2"
+  },
+  "versions": {
+    "pymupdf": "2.2",
+    "sklearn": "1.9.1",
+    "sentence_transformers": "6.3.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0"
+  },
+  "missing_evidence_thresholds": {
+    "tfidf": 0.31767842298919935,
+    "bge-small": 0.7947545051574707
+  },
+  "results": [
+    {
+      "split": "dev",
+      "id": "q1",
+      "question": "Which ship types and hull steel types does this standard generally apply to?",
+      "method": "tfidf",
+      "retrieved": [
+        {
+          "page": 4,
+          "score": 0.5810038458065356,
+          "text": "The standard does generally not apply to the new construction of - special types of ships as e.g. gas tankers - structures fabricated from stainless steel or other, special types or grades of steel"
+        },
+        {
+          "page": 4,
+          "score": 0.4779112779253527,
+          "text": "Whereas the standard generally applies to - conventional merchant ship types, - parts of hull covered by the rules of the Classification Society, - hull structures constructed from normal and higher strength hull structural steel,"
+        },
+        {
+          "page": 4,
+          "score": 0.13330488546767366,
+          "text": "1.1 This standard provides guidance on shipbuilding quality standards for the hull structure during new construction and the remedial standard where the quality standard is not met."
+        }
+      ],
+      "answer": "Whereas the standard generally applies to - conventional merchant ship types, - parts of hull covered by the rules of the Classification Society, - hull structures constructed from normal and higher strength hull structural steel, (PDF p. 4)"
+    },
+    {
+      "split": "dev",
+      "id": "q2",
+      "question": "What is the difference between the Standard range and the Limit range?",
+      "method": "tfidf",
+      "retrieved": [
+        {
+          "page": 4,
+          "score": 0.8907663227297935,
+          "text": "1.2 In this standard, both a \"Standard\" range and a \"Limit\" range are listed. The \"Standard\" range represents the target range expected to be met in regular work under normal circumstances. The \"Limit\" range represents the maximum allowable deviation from the \"Standard\" range. Work beyond the \"Standard\" range but within the \"Limit\" range is acceptable. In cases where no ‘limit’ value is specified, the value beyond the ‘standard’ range may be accepted subject to the consideration of the Classification Society."
+        },
+        {
+          "page": 4,
+          "score": 0.0964814815497085,
+          "text": "1.1 This standard provides guidance on shipbuilding quality standards for the hull structure during new construction and the remedial standard where the quality standard is not met."
+        },
+        {
+          "page": 8,
+          "score": 0.08841951415576983,
+          "text": "Welding Edges: Standard Limit Strength Members 400 µm 800 µm Others 800 µm 1500 µm"
+        }
+      ],
+      "answer": "The \"Limit\" range represents the maximum allowable deviation from the \"Standard\" range. (PDF p. 4)"
+    },
+    {
+      "split": "dev",
+      "id": "q3",
+      "question": "Which qualification standard is named for welders?",
+      "method": "tfidf",
+      "retrieved": [
+        {
+          "page": 5,
+          "score": 0.6241623297467371,
+          "text": "3. Qualification of personnel and procedures 3.1 Qualification of welders 3.1.1 Welders are to be qualified in accordance with UR W32 (ref.A18) or other recognized standard accepted by the Classification Society. Recognition of other standards is subject to submission to the Classification Society for evaluation. Subcontractors are to keep records of welders qualification and, when required, furnish valid approval test certificates."
+        },
+        {
+          "page": 5,
+          "score": 0.2271210291916688,
+          "text": "3.3 Qualification of NDT operators Personnel performing non-destructive testing for the purpose of assessing quality of welds in connection with new construction covered by this standard, are to be qualified in accordance with Classification Society rules or to a recognized international or national qualification scheme. Records of operators and their current certificates are to be kept and made available to the Surveyor for inspection."
+        },
+        {
+          "page": 5,
+          "score": 0.21856547400720142,
+          "text": "3.2 Qualification of welding procedures Welding procedures are to be qualified in accordance with UR W28 (ref. A10) or other recognized standard accepted by the Classification Society."
+        }
+      ],
+      "answer": "3.1.1 Welders are to be qualified in accordance with UR W32 (ref.A18) or other recognized standard accepted by the Classification Society. (PDF p. 5)"
+    },
+    {
+      "split": "dev",
+      "id": "q4",
+      "question": "Who approves materials used for structural members?",
+      "method": "tfidf",
+      "retrieved": [
+        {
+          "page": 5,
+          "score": 0.55688741330995,
+          "text": "4. Materials 4.1 Materials for Structural Members All materials, including weld consumables, to be used for the structural members are to be approved by the Classification Society as per the approved construction drawings and meet the respective IACS Unified Requirements (see ref. A4, A5, A6, A7, A8, A9 and A17). Additional recommendations are contained in the following paragraphs."
+        },
+        {
+          "page": 5,
+          "score": 0.34985999541479684,
+          "text": "All materials used should be manufactured at a works approved by the Classification Society for the type and grade supplied."
+        },
+        {
+          "page": 8,
+          "score": 0.15369748172483957,
+          "text": "4.2.4 Further Defects 4.2.4.1 Lamination Investigation to be carried out at the steelmill into the cause and extent of the detected laminations. Severe lamination is to be remedied by local insert plates. The minimum breadth or length of the plate to be replaced is to be: - 1600 mm for shell and strength deck plating in way of cruciform or T-joints, - 800 mm for shell, strength deck plating and other primary members, - 300 mm for other structural members."
+        }
+      ],
+      "answer": "All materials, including weld consumables, to be used for the structural members are to be approved by the Classification Society as per the approved construction drawings and meet the respective IACS Unified Requirements (see ref. (PDF p. 5)"
+    },
+    {
+      "split": "dev",
+      "id": "q5",
+      "question": "How is the depth of a surface imperfection measured?",
+      "method": "tfidf",
+      "retrieved": [
+        {
+          "page": 6,
+          "score": 0.31767842298919935,
+          "text": "4.2 Surface Conditions 4.2.1 Definitions Minor Imperfections: Pitting, rolled-in scale, indentations, roll marks, scratches and grooves Defects: Cracks, shells, sand patches, sharp edged seams and minor imperfections exceeding the limits of table 1 Depth of Imperfections or defects: The depth is to be measured from the surface of the product"
+        },
+        {
+          "page": 7,
+          "score": 0.2295856852506374,
+          "text": "Imperfection surface area Ratio (%) is obtained as influenced area / area under consideration (i.e. plate surface area) x 100%."
+        },
+        {
+          "page": 6,
+          "score": 0.14712875412801493,
+          "text": "Imperfection surface area Ratio(%) 15～20% 5～15% 0～5% t < 20 mm 0.2 mm 0.4 mm 0.5 mm 20 mm  t < 50 mm 0.2 mm 0.6 mm 0.7 mm 50 mm  t 0.2 mm 0.7 mm 0.9 mm Table 1 Limits for depth of minor imperfection, for acceptance without remedies"
+        }
+      ],
+      "answer": "Minor Imperfections: Pitting, rolled-in scale, indentations, roll marks, scratches and grooves Defects: Cracks, shells, sand patches, sharp edged seams and minor imperfections exceeding the limits of table 1 Depth of Imperfections or defects: The depth is to be measured from the surface of the product (PDF p. 6)"
+    },
+    {
+      "split": "dev",
+      "id": "q1",
+      "question": "Which ship types and hull steel types does this standard generally apply to?",
+      "method": "bge-small",
+      "retrieved": [
+        {
+          "page": 4,
+          "score": 0.8251645565032959,
+          "text": "Whereas the standard generally applies to - conventional merchant ship types, - parts of hull covered by the rules of the Classification Society, - hull structures constructed from normal and higher strength hull structural steel,"
+        },
+        {
+          "page": 4,
+          "score": 0.8233850002288818,
+          "text": "1.3 The standard covers typical construction methods and gives guidance on quality standards for the most important aspects of such construction. Unless explicitly stated elsewhere in the standard, the level of workmanship reflected herein will in principle be acceptable for primary and secondary structure of conventional designs. A more stringent standard may however be required for critical and highly stressed areas of the hull, and this is to be agreed with the Classification Society in each case. In assessing the criticality of hull structure and structural components, reference is made to ref. A1, A2, A3, A11, A13, A14, A15, A16, A19 and A21."
+        },
+        {
+          "page": 4,
+          "score": 0.7747262716293335,
+          "text": "The standard does generally not apply to the new construction of - special types of ships as e.g. gas tankers - structures fabricated from stainless steel or other, special types or grades of steel"
+        }
+      ],
+      "answer": "Whereas the standard generally applies to - conventional merchant ship types, - parts of hull covered by the rules of the Classification Society, - hull structures constructed from normal and higher strength hull structural steel, (PDF p. 4)"
+    },
+    {
+      "split": "dev",
+      "id": "q2",
+      "question": "What is the difference between the Standard range and the Limit range?",
+      "method": "bge-small",
+      "retrieved": [
+        {
+          "page": 4,
+          "score": 0.8506163358688354,
+          "text": "1.2 In this standard, both a \"Standard\" range and a \"Limit\" range are listed. The \"Standard\" range represents the target range expected to be met in regular work under normal circumstances. The \"Limit\" range represents the maximum allowable deviation from the \"Standard\" range. Work beyond the \"Standard\" range but within the \"Limit\" range is acceptable. In cases where no ‘limit’ value is specified, the value beyond the ‘standard’ range may be accepted subject to the consideration of the Classification Society."
+        },
+        {
+          "page": 4,
+          "score": 0.6045112609863281,
+          "text": "1.3 The standard covers typical construction methods and gives guidance on quality standards for the most important aspects of such construction. Unless explicitly stated elsewhere in the standard, the level of workmanship reflected herein will in principle be acceptable for primary and secondary structure of conventional designs. A more stringent standard may however be required for critical and highly stressed areas of the hull, and this is to be agreed with the Classification Society in each case. In assessing the criticality of hull structure and structural components, reference is made to ref. A1, A2, A3, A11, A13, A14, A15, A16, A19 and A21."
+        },
+        {
+          "page": 8,
+          "score": 0.6007546782493591,
+          "text": "Welding Edges: Standard Limit Strength Members 400 µm 800 µm Others 800 µm 1500 µm"
+        }
+      ],
+      "answer": "The \"Limit\" range represents the maximum allowable deviation from the \"Standard\" range. (PDF p. 4)"
+    },
+    {
+      "split": "dev",
+      "id": "q3",
+      "question": "Which qualification standard is named for welders?",
+      "method": "bge-small",
+      "retrieved": [
+        {
+          "page": 5,
+          "score": 0.8764716386795044,
+          "text": "3. Qualification of personnel and procedures 3.1 Qualification of welders 3.1.1 Welders are to be qualified in accordance with UR W32 (ref.A18) or other recognized standard accepted by the Classification Society. Recognition of other standards is subject to submission to the Classification Society for evaluation. Subcontractors are to keep records of welders qualification and, when required, furnish valid approval test certificates."
+        },
+        {
+          "page": 5,
+          "score": 0.8276503682136536,
+          "text": "3.2 Qualification of welding procedures Welding procedures are to be qualified in accordance with UR W28 (ref. A10) or other recognized standard accepted by the Classification Society."
+        },
+        {
+          "page": 5,
+          "score": 0.759243369102478,
+          "text": "3.3 Qualification of NDT operators Personnel performing non-destructive testing for the purpose of assessing quality of welds in connection with new construction covered by this standard, are to be qualified in accordance with Classification Society rules or to a recognized international or national qualification scheme. Records of operators and their current certificates are to be kept and made available to the Surveyor for inspection."
+        }
+      ],
+      "answer": "3.1.1 Welders are to be qualified in accordance with UR W32 (ref.A18) or other recognized standard accepted by the Classification Society. (PDF p. 5)"
+    },
+    {
+      "split": "dev",
+      "id": "q4",
+      "question": "Who approves materials used for structural members?",
+      "method": "bge-small",
+      "retrieved": [
+        {
+          "page": 5,
+          "score": 0.8460723161697388,
+          "text": "4. Materials 4.1 Materials for Structural Members All materials, including weld consumables, to be used for the structural members are to be approved by the Classification Society as per the approved construction drawings and meet the respective IACS Unified Requirements (see ref. A4, A5, A6, A7, A8, A9 and A17). Additional recommendations are contained in the following paragraphs."
+        },
+        {
+          "page": 4,
+          "score": 0.7113560438156128,
+          "text": "1.3 The standard covers typical construction methods and gives guidance on quality standards for the most important aspects of such construction. Unless explicitly stated elsewhere in the standard, the level of workmanship reflected herein will in principle be acceptable for primary and secondary structure of conventional designs. A more stringent standard may however be required for critical and highly stressed areas of the hull, and this is to be agreed with the Classification Society in each case. In assessing the criticality of hull structure and structural components, reference is made to ref. A1, A2, A3, A11, A13, A14, A15, A16, A19 and A21."
+        },
+        {
+          "page": 5,
+          "score": 0.6869148015975952,
+          "text": "2.3 Welding of hull structures is to be carried out by qualified welders, according to approved and qualified welding procedures and with welding consumables approved by the Classification Society, see Section 3. Welding operations are to be carried out under proper supervision by the shipbuilder. The working conditions for welding are to be monitored by the Classification Society in accordance with UR Z23 (ref. A12)."
+        }
+      ],
+      "answer": "All materials, including weld consumables, to be used for the structural members are to be approved by the Classification Society as per the approved construction drawings and meet the respective IACS Unified Requirements (see ref. (PDF p. 5)"
+    },
+    {
+      "split": "dev",
+      "id": "q5",
+      "question": "How is the depth of a surface imperfection measured?",
+      "method": "bge-small",
+      "retrieved": [
+        {
+          "page": 6,
+          "score": 0.7947545051574707,
+          "text": "4.2 Surface Conditions 4.2.1 Definitions Minor Imperfections: Pitting, rolled-in scale, indentations, roll marks, scratches and grooves Defects: Cracks, shells, sand patches, sharp edged seams and minor imperfections exceeding the limits of table 1 Depth of Imperfections or defects: The depth is to be measured from the surface of the product"
+        },
+        {
+          "page": 6,
+          "score": 0.7810275554656982,
+          "text": "Imperfection surface area Ratio(%) 15～20% 5～15% 0～5% t < 20 mm 0.2 mm 0.4 mm 0.5 mm 20 mm  t < 50 mm 0.2 mm 0.6 mm 0.7 mm 50 mm  t 0.2 mm 0.7 mm 0.9 mm Table 1 Limits for depth of minor imperfection, for acceptance without remedies"
+        },
+        {
+          "page": 7,
+          "score": 0.7035338878631592,
+          "text": "Imperfection surface area Ratio (%) is obtained as influenced area / area under consideration (i.e. plate surface area) x 100%."
+        }
+      ],
+      "answer": "Minor Imperfections: Pitting, rolled-in scale, indentations, roll marks, scratches and grooves Defects: Cracks, shells, sand patches, sharp edged seams and minor imperfections exceeding the limits of table 1 Depth of Imperfections or defects: The depth is to be measured from the surface of the product (PDF p. 6)"
+    },
+    {
+      "split": "test",
+      "id": "q6",
+      "question": "What training records must be kept for operators using fully mechanized or fully automatic welding processes?",
+      "method": "tfidf",
+      "retrieved": [
+        {
+          "page": 5,
+          "score": 0.5999853796056537,
+          "text": "3.1.2 Welding operators using fully mechanized or fully automatic processes need generally not pass approval testing provided that the production welds made by the operators are of the required quality. However, operators are to receive adequate training in setting or programming and operating the equipment. Records of training and operation experience shall be maintained on individual operator’s files and records, and be made available to the Classification Society for inspection when requested."
+        },
+        {
+          "page": 5,
+          "score": 0.18024835765664857,
+          "text": "3.3 Qualification of NDT operators Personnel performing non-destructive testing for the purpose of assessing quality of welds in connection with new construction covered by this standard, are to be qualified in accordance with Classification Society rules or to a recognized international or national qualification scheme. Records of operators and their current certificates are to be kept and made available to the Surveyor for inspection."
+        },
+        {
+          "page": 5,
+          "score": 0.10242958978555025,
+          "text": "2.3 Welding of hull structures is to be carried out by qualified welders, according to approved and qualified welding procedures and with welding consumables approved by the Classification Society, see Section 3. Welding operations are to be carried out under proper supervision by the shipbuilder. The working conditions for welding are to be monitored by the Classification Society in accordance with UR Z23 (ref. A12)."
+        }
+      ],
+      "answer": "Records of training and operation experience shall be maintained on individual operator’s files and records, and be made available to the Classification Society for inspection when requested. (PDF p. 5)"
+    },
+    {
+      "split": "test",
+      "id": "q7",
+      "question": "How should surface defects be remedied, and which IACS requirement is referenced?",
+      "method": "tfidf",
+      "retrieved": [
+        {
+          "page": 8,
+          "score": 0.5926874933172634,
+          "text": "4.2.3 Remedial of Defects Defects are to be remedied by grinding and/or welding in accordance with IACS UR W11 (ref. A6)."
+        },
+        {
+          "page": 6,
+          "score": 0.21720833015232205,
+          "text": "4.2 Surface Conditions 4.2.1 Definitions Minor Imperfections: Pitting, rolled-in scale, indentations, roll marks, scratches and grooves Defects: Cracks, shells, sand patches, sharp edged seams and minor imperfections exceeding the limits of table 1 Depth of Imperfections or defects: The depth is to be measured from the surface of the product"
+        },
+        {
+          "page": 8,
+          "score": 0.13385676982490785,
+          "text": "Local limited lamination may be remedied by chipping and/or grinding followed by welding in accordance with sketch (a). In case where the local limited lamination is near the plate surface, the remedial may be carried out as shown in sketch (b). For limitations see paragraph 4.2.2."
+        }
+      ],
+      "answer": "Defects are to be remedied by grinding and/or welding in accordance with IACS UR W11 (ref. (PDF p. 8)"
+    },
+    {
+      "split": "test",
+      "id": "q8",
+      "question": "For gas-cut free edges on strength members, what are the Standard and Limit roughness values?",
+      "method": "tfidf",
+      "retrieved": [
+        {
+          "page": 8,
+          "score": 0.5010755777393006,
+          "text": "5. Gas Cutting The roughness of the cut edges is to meet the following requirements: Free Edges: Standard Limit Strength Members 150 µm 300 µm Others 500 µm 1000 µm"
+        },
+        {
+          "page": 8,
+          "score": 0.22357336071052192,
+          "text": "Welding Edges: Standard Limit Strength Members 400 µm 800 µm Others 800 µm 1500 µm"
+        },
+        {
+          "page": 4,
+          "score": 0.13161039316389495,
+          "text": "1.2 In this standard, both a \"Standard\" range and a \"Limit\" range are listed. The \"Standard\" range represents the target range expected to be met in regular work under normal circumstances. The \"Limit\" range represents the maximum allowable deviation from the \"Standard\" range. Work beyond the \"Standard\" range but within the \"Limit\" range is acceptable. In cases where no ‘limit’ value is specified, the value beyond the ‘standard’ range may be accepted subject to the consideration of the Classification Society."
+        }
+      ],
+      "answer": "The roughness of the cut edges is to meet the following requirements: Free Edges: Standard Limit Strength Members 150 µm 300 µm Others 500 µm 1000 µm (PDF p. 8)"
+    },
+    {
+      "split": "test",
+      "id": "q9",
+      "question": "What is the purchase price of a steel plate from EXTAA supplier A?",
+      "method": "tfidf",
+      "retrieved": [
+        {
+          "page": 4,
+          "score": 0.2897808122451031,
+          "text": "The standard does generally not apply to the new construction of - special types of ships as e.g. gas tankers - structures fabricated from stainless steel or other, special types or grades of steel"
+        },
+        {
+          "page": 4,
+          "score": 0.15229906564893408,
+          "text": "Whereas the standard generally applies to - conventional merchant ship types, - parts of hull covered by the rules of the Classification Society, - hull structures constructed from normal and higher strength hull structural steel,"
+        },
+        {
+          "page": 7,
+          "score": 0.1370340526353381,
+          "text": "Imperfection surface area Ratio (%) is obtained as influenced area / area under consideration (i.e. plate surface area) x 100%."
+        }
+      ],
+      "answer": "The supplied pages do not specify an answer."
+    },
+    {
+      "split": "test",
+      "id": "q10",
+      "question": "What is the emergency telephone number for the shipyard?",
+      "method": "tfidf",
+      "retrieved": [
+        {
+          "page": 4,
+          "score": 0.17257588973414065,
+          "text": "1.5 For use of this standard, fabrication fit-ups, deflections and similar quality attributes are intended to be uniformly distributed about the nominal values. The shipyard is to take corrective action to improve work processes that produce measurements where a skew distribution is evident. Relying upon remedial steps that truncate a skewed distribution of the quality attribute is unacceptable."
+        },
+        {
+          "page": 4,
+          "score": 0.0,
+          "text": "1. Scope It is intended that these standards provide guidance where established and recognized shipbuilding or national standards accepted by the Classification Society do not exist."
+        },
+        {
+          "page": 4,
+          "score": 0.0,
+          "text": "1.1 This standard provides guidance on shipbuilding quality standards for the hull structure during new construction and the remedial standard where the quality standard is not met."
+        }
+      ],
+      "answer": "The supplied pages do not specify an answer."
+    },
+    {
+      "split": "test",
+      "id": "q6",
+      "question": "What training records must be kept for operators using fully mechanized or fully automatic welding processes?",
+      "method": "bge-small",
+      "retrieved": [
+        {
+          "page": 5,
+          "score": 0.8556159138679504,
+          "text": "3.1.2 Welding operators using fully mechanized or fully automatic processes need generally not pass approval testing provided that the production welds made by the operators are of the required quality. However, operators are to receive adequate training in setting or programming and operating the equipment. Records of training and operation experience shall be maintained on individual operator’s files and records, and be made available to the Classification Society for inspection when requested."
+        },
+        {
+          "page": 5,
+          "score": 0.7403271794319153,
+          "text": "3. Qualification of personnel and procedures 3.1 Qualification of welders 3.1.1 Welders are to be qualified in accordance with UR W32 (ref.A18) or other recognized standard accepted by the Classification Society. Recognition of other standards is subject to submission to the Classification Society for evaluation. Subcontractors are to keep records of welders qualification and, when required, furnish valid approval test certificates."
+        },
+        {
+          "page": 5,
+          "score": 0.723822832107544,
+          "text": "3.2 Qualification of welding procedures Welding procedures are to be qualified in accordance with UR W28 (ref. A10) or other recognized standard accepted by the Classification Society."
+        }
+      ],
+      "answer": "Records of training and operation experience shall be maintained on individual operator’s files and records, and be made available to the Classification Society for inspection when requested. (PDF p. 5)"
+    },
+    {
+      "split": "test",
+      "id": "q7",
+      "question": "How should surface defects be remedied, and which IACS requirement is referenced?",
+      "method": "bge-small",
+      "retrieved": [
+        {
+          "page": 8,
+          "score": 0.8019088506698608,
+          "text": "4.2.3 Remedial of Defects Defects are to be remedied by grinding and/or welding in accordance with IACS UR W11 (ref. A6)."
+        },
+        {
+          "page": 6,
+          "score": 0.7095794677734375,
+          "text": "4.2 Surface Conditions 4.2.1 Definitions Minor Imperfections: Pitting, rolled-in scale, indentations, roll marks, scratches and grooves Defects: Cracks, shells, sand patches, sharp edged seams and minor imperfections exceeding the limits of table 1 Depth of Imperfections or defects: The depth is to be measured from the surface of the product"
+        },
+        {
+          "page": 8,
+          "score": 0.7028590440750122,
+          "text": "Local limited lamination may be remedied by chipping and/or grinding followed by welding in accordance with sketch (a). In case where the local limited lamination is near the plate surface, the remedial may be carried out as shown in sketch (b). For limitations see paragraph 4.2.2."
+        }
+      ],
+      "answer": "Defects are to be remedied by grinding and/or welding in accordance with IACS UR W11 (ref. (PDF p. 8)"
+    },
+    {
+      "split": "test",
+      "id": "q8",
+      "question": "For gas-cut free edges on strength members, what are the Standard and Limit roughness values?",
+      "method": "bge-small",
+      "retrieved": [
+        {
+          "page": 8,
+          "score": 0.9269164800643921,
+          "text": "5. Gas Cutting The roughness of the cut edges is to meet the following requirements: Free Edges: Standard Limit Strength Members 150 µm 300 µm Others 500 µm 1000 µm"
+        },
+        {
+          "page": 8,
+          "score": 0.8126046657562256,
+          "text": "Welding Edges: Standard Limit Strength Members 400 µm 800 µm Others 800 µm 1500 µm"
+        },
+        {
+          "page": 6,
+          "score": 0.6881535649299622,
+          "text": "4.2 Surface Conditions 4.2.1 Definitions Minor Imperfections: Pitting, rolled-in scale, indentations, roll marks, scratches and grooves Defects: Cracks, shells, sand patches, sharp edged seams and minor imperfections exceeding the limits of table 1 Depth of Imperfections or defects: The depth is to be measured from the surface of the product"
+        }
+      ],
+      "answer": "The roughness of the cut edges is to meet the following requirements: Free Edges: Standard Limit Strength Members 150 µm 300 µm Others 500 µm 1000 µm (PDF p. 8)"
+    },
+    {
+      "split": "test",
+      "id": "q9",
+      "question": "What is the purchase price of a steel plate from EXTAA supplier A?",
+      "method": "bge-small",
+      "retrieved": [
+        {
+          "page": 8,
+          "score": 0.6143018007278442,
+          "text": "4.2.4 Further Defects 4.2.4.1 Lamination Investigation to be carried out at the steelmill into the cause and extent of the detected laminations. Severe lamination is to be remedied by local insert plates. The minimum breadth or length of the plate to be replaced is to be: - 1600 mm for shell and strength deck plating in way of cruciform or T-joints, - 800 mm for shell, strength deck plating and other primary members, - 300 mm for other structural members."
+        },
+        {
+          "page": 8,
+          "score": 0.5724359154701233,
+          "text": "Welding Edges: Standard Limit Strength Members 400 µm 800 µm Others 800 µm 1500 µm"
+        },
+        {
+          "page": 7,
+          "score": 0.5583085417747498,
+          "text": "Imperfection surface area Ratio (%) is obtained as influenced area / area under consideration (i.e. plate surface area) x 100%."
+        }
+      ],
+      "answer": "The supplied pages do not specify an answer."
+    },
+    {
+      "split": "test",
+      "id": "q10",
+      "question": "What is the emergency telephone number for the shipyard?",
+      "method": "bge-small",
+      "retrieved": [
+        {
+          "page": 4,
+          "score": 0.5361185073852539,
+          "text": "1.3 The standard covers typical construction methods and gives guidance on quality standards for the most important aspects of such construction. Unless explicitly stated elsewhere in the standard, the level of workmanship reflected herein will in principle be acceptable for primary and secondary structure of conventional designs. A more stringent standard may however be required for critical and highly stressed areas of the hull, and this is to be agreed with the Classification Society in each case. In assessing the criticality of hull structure and structural components, reference is made to ref. A1, A2, A3, A11, A13, A14, A15, A16, A19 and A21."
+        },
+        {
+          "page": 5,
+          "score": 0.5322012901306152,
+          "text": "2.3 Welding of hull structures is to be carried out by qualified welders, according to approved and qualified welding procedures and with welding consumables approved by the Classification Society, see Section 3. Welding operations are to be carried out under proper supervision by the shipbuilder. The working conditions for welding are to be monitored by the Classification Society in accordance with UR Z23 (ref. A12)."
+        },
+        {
+          "page": 8,
+          "score": 0.5307482481002808,
+          "text": "Welding Edges: Standard Limit Strength Members 400 µm 800 µm Others 800 µm 1500 µm"
+        }
+      ],
+      "answer": "The supplied pages do not specify an answer."
+    }
+  ]
+}
