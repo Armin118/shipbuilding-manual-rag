@@ -1,0 +1,25 @@
+{
+  "purpose": "Application output contract, not Laya API syntax",
+  "decision": [
+    "answer",
+    "abstain"
+  ],
+  "required_output_fields": [
+    "question_id",
+    "retrieved_chunks",
+    "decision",
+    "answer",
+    "supporting_pdf_pages"
+  ],
+  "retrieved_chunk_shape": {
+    "chunk_id": "string",
+    "pdf_page": "integer, 4\u20138",
+    "text": "retrieved source text"
+  },
+  "rules": [
+    "Return the top 3 retrieved chunks, each with its original 1-based PDF page number. Worked examples show only one chunk to keep them short.",
+    "answer => a factual answer supported by retrieved text and nonempty supporting_pdf_pages.",
+    "abstain => answer is \"The supplied pages do not specify an answer.\" and supporting_pdf_pages is empty.",
+    "Save actual Laya input/output and any error separately alongside the application output."
+  ]
+}

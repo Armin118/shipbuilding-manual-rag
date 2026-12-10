@@ -1,0 +1,41 @@
+{
+  "note": "Hand-authored illustrations, not actual Laya runs. Evidence excerpts are shortened. Reuse Task 1 question IDs and original PDF page numbers.",
+  "examples": [
+    {
+      "question": "Which qualification standard is named for welders?",
+      "output": {
+        "question_id": "q3",
+        "retrieved_chunks": [
+          {
+            "chunk_id": "p5-3.1.1",
+            "pdf_page": 5,
+            "text": "Welders are to be qualified in accordance with UR W32 (ref.A18) or other recognized standard accepted by the Classification Society."
+          }
+        ],
+        "decision": "answer",
+        "answer": "Section 3.1.1 names UR W32, or another recognized standard accepted by the Classification Society (PDF page 5).",
+        "supporting_pdf_pages": [
+          5
+        ]
+      },
+      "why": "The retrieved text directly answers the question; one chunk is enough in this illustration."
+    },
+    {
+      "question": "What is the purchase price of a steel plate from EXTAA supplier A?",
+      "output": {
+        "question_id": "q9",
+        "retrieved_chunks": [
+          {
+            "chunk_id": "p5-4.1",
+            "pdf_page": 5,
+            "text": "All materials used should be manufactured at a works approved by the Classification Society for the type and grade supplied."
+          }
+        ],
+        "decision": "abstain",
+        "answer": "The supplied pages do not specify an answer.",
+        "supporting_pdf_pages": []
+      },
+      "why": "The retrieved text concerns materials but contains no supplier price. Topic overlap is not sufficient evidence."
+    }
+  ]
+}

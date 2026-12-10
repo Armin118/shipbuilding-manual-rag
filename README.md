@@ -1,33 +1,51 @@
-# Task 1: Basic manual RAG
+# EXTAA ML Engineer Intern assessment: manual RAG with a Laya evidence gate
 
-Keyword (TF-IDF) vs embedding (`BAAI/bge-small-en-v1.5`) retrieval over PDF pages 4–8 of IACS Rec. No. 47, with an extractive QA reader for short, page-cited answers. **Results, discussion, mistake and limitation: [`rag.ipynb`](rag.ipynb).**
+**Main task: Task 2.** It builds on Task 1, which is included complete. Both answer questions about PDF pages 4–8 of IACS Rec. No. 47 (steel shipbuilding quality) with page citations, or return "The supplied pages do not specify an answer."
 
-## Pipeline
+| Folder | Task | What | Start here |
+|---|---|---|---|
+| [`t1-basic-rag/`](t1-basic-rag/) | Task 1 | Keyword (TF-IDF) vs embedding (bge-small) retrieval, extractive QA answers, missing-evidence threshold | [`rag.ipynb`](t1-basic-rag/rag.ipynb) |
+| [`t2-advanced-rag/`](t2-advanced-rag/) | Task 2 | Task 1's embedding pipeline with a Laya `answer` / `abstain` decision in place of the threshold | [`laya.ipynb`](t2-advanced-rag/laya.ipynb) |
 
-```
-┌────────────┐   ┌───────────┐   ┌────────────┐   ┌──────────────┐   ┌───────────┐   ┌───────────────────┐
-│ PDF p. 4–8 │──►│ 31 chunks │──►│ TF-IDF or  │──►│ top-3 chunks │──►│ QA reader │──►│ answer sentence   │
-└────────────┘   └───────────┘   │ bge-small  │   └──────┬───────┘   └───────────┘   │ + PDF page        │
-                                 └────────────┘          │                           └───────────────────┘
-                                                         └─► top-1 score < threshold:
-                                                             "The supplied pages do not specify an answer."
-```
+Each folder has its own README (pipeline, contents), `SPEC.md` (design decisions and how dev results changed them) and `outputs/`. The assessment instructions are in [`TASK_README.md`](TASK_README.md) and each folder's `TASK.md`.
+
+## Results
+
+Test numbers come from a single run with settings frozen on dev.
+
+**Task 1:**
+
+| Result | Keyword (TF-IDF) | Embedding (bge-small) |
+|---|---|---|
+| Dev retrieval hits / 5 | 5 | 5 |
+| Test retrieval hits / 3 | 3 | 3 |
+| Test correct missing-evidence responses / 2 | 2 | 2 |
+
+**Task 2:**
+
+| Test result | Task 1 baseline (bge-small) | With Laya |
+|---|---|---|
+| Correct supported answers / 3 answerable questions | 3 | 3 |
+| Correct abstentions / 2 unanswerable questions | 2 | 2 |
+| Laya runtime errors | N/A | 0 |
+
+## Models
+
+Hugging Face versions used for the committed outputs. The embedding model and the reader were loaded by name, the versions below are the ones in the local cache at run time. Laya is pinned in the code.
+
+| Role | Model | Revision |
+|---|---|---|
+| Embedding (Task 1, 2) | `BAAI/bge-small-en-v1.5` | `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a` |
+| QA reader (Task 1, 2) | `deepset/roberta-base-squad2` | `adc3b06f79f797d1c575d5479d6f5efe54a9e3b4` |
+| Laya decision (Task 2) | `convaiinnovations/laya` (classic encoder, laya 0.6.0, zero-shot) | `ed6524f5ce8961e6b8dbd25004fa9b8ac8e80ec5` |
 
 ## Run
 
-- Python 3.12: `pip install -r requirements.txt`
-- Open `rag.ipynb` from this folder and run all cells (first run downloads three models, about 0.8 GB).
-- Tests: `python -m pytest`
+- Python 3.12: `pip install -r requirements.txt` (one file for both tasks).
+- Open `t1-basic-rag/rag.ipynb` or `t2-advanced-rag/laya.ipynb` from its own folder and run all cells. The first run downloads the models: about 0.8 GB for Task 1, plus about 0.8 GB for the Laya checkpoint.
+- `t2-advanced-rag/` imports code and data from `t1-basic-rag/`, so keep both folders side by side.
+- Tests: `python -m pytest` from the repository root (both tasks).
 
-## Contents
+## AI use
 
-| Path | What |
-|---|---|
-| `rag.ipynb` | full pipeline, dev and test runs, results table, discussion |
-| `src/` | chunking, BM25, retrieval and answer logic, QA reader |
-| `tests/` | pytest tests for the code in `src/` |
-| `evidence.json` | supporting sentences per answerable question, used for the hit check |
-| `outputs/results.json` | per-question outputs (retrieved text, pages, scores, answers), models, versions |
-| `SPEC.md` | design decisions and a log of how dev results changed them |
-
-`pymupdf` is AGPL-3.0 licensed: fine for this repository. A closed-source product would need its commercial license or a switch to `pdfplumber` (MIT).
+Claude (Anthropic) was used for planning, coding and running the diagnostics. All outputs were reviewed by me.

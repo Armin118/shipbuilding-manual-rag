@@ -1,3 +1,3 @@
 [tool.pytest.ini_options]
-pythonpath = ["."]
-testpaths = ["tests"]
+pythonpath = ["t1-basic-rag", "t2-advanced-rag"]
+testpaths = ["t1-basic-rag/tests", "t2-advanced-rag/tests"]
