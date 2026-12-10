@@ -48,4 +48,4 @@ Hugging Face versions used for the committed outputs. The embedding model and th
 
 ## AI use
 
-Claude (Anthropic) was used for planning, coding and running the diagnostics. All outputs were reviewed by me.
+Claude (Anthropic) was used for planning, coding and running the diagnostics. All outputs and code were reviewed by me.
